@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日工作台</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 顶部栏：标题 + 主题切换 -->
+  <header class="topbar">
+    <h1 class="logo">每日工作台</h1>
+    <button id="themeToggle" class="theme-btn" title="切换主题">🌙</button>
+  </header>
+
+  <main class="container">
+    <!-- 今日问候：日期 + 昵称 + 时段问候 -->
+    <section class="card greeting-card">
+      <div>
+        <h2 id="greetingLine">你好 👋</h2>
+        <p id="todayDate" class="date-text"></p>
+      </div>
+      <button id="nameEditBtn" class="btn btn-name">✏️ 设置昵称</button>
+    </section>
+
+    <!-- 新增事项表单 -->
+    <section class="card add-card">
+      <h2>新增事项</h2>
+      <form id="addForm">
+        <div class="field">
+          <label for="title">事项名称</label>
+          <input type="text" id="title" placeholder="要做的事情..." required />
+        </div>
+
+        <div class="field">
+          <label>事项模式</label>
+          <div class="mode-select">
+            <label class="mode-option">
+              <input type="radio" name="mode" value="once" checked />
+              <span>单次事项</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="mode" value="daily" />
+              <span>持续跟进</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>优先级</label>
+          <div class="priority-select">
+            <label class="prio high">
+              <input type="radio" name="priority" value="high" />
+              <span>🔴 高</span>
+            </label>
+            <label class="prio medium">
+              <input type="radio" name="priority" value="medium" checked />
+              <span>🟡 中</span>
+            </label>
+            <label class="prio low">
+              <input type="radio" name="priority" value="low" />
+              <span>🟢 低</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field" id="dueField">
+          <label for="dueDate">跟进日期</label>
+          <input type="date" id="dueDate" />
+        </div>
+
+        <button type="submit" class="btn-submit">添加事项</button>
+      </form>
+    </section>
+
+    <!-- 今日工作台 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>📌 今日工作台</h2>
+        <button id="summaryBtn" class="btn btn-summary">📸 生成总结</button>
+      </div>
+      <ul id="todayList" class="task-list"></ul>
+      <p id="todayEmpty" class="empty-hint">今天没有需要跟进的事项 🎉</p>
+    </section>
+
+    <!-- 已完成 -->
+    <section class="card">
+      <div class="card-head">
+        <h2>✅ 已完成</h2>
+        <button id="clearDoneBtn" class="btn btn-clear">🗑 清空</button>
+      </div>
+      <ul id="doneList" class="task-list"></ul>
+      <p id="doneEmpty" class="empty-hint">还没有已完成的事项</p>
+    </section>
+  </main>
+
+  <!-- 编辑事项弹窗 -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>编辑事项</h2>
+      <div class="field">
+        <label for="editTitle">事项名称</label>
+        <input type="text" id="editTitle" />
+      </div>
+
+      <div class="field">
+        <label>优先级</label>
+        <div class="priority-select">
+          <label class="prio high">
+            <input type="radio" name="editPriority" value="high" />
+            <span>🔴 高</span>
+          </label>
+          <label class="prio medium">
+            <input type="radio" name="editPriority" value="medium" />
+            <span>🟡 中</span>
+          </label>
+          <label class="prio low">
+            <input type="radio" name="editPriority" value="low" />
+            <span>🟢 低</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field" id="editDueField">
+        <label for="editDate">跟进日期</label>
+        <input type="date" id="editDate" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="editCancel" class="btn btn-cancel">取消</button>
+        <button id="editSave" class="btn btn-done">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
